@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rule Based Chatbot · Your cute &amp; friendly assistant</title>
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- BACKGROUND DECORATIONS                                        -->
+    <!-- ============================================================ -->
+    <div class="bg-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="blob blob-5"></div>
+        <div class="star star-1">✦</div>
+        <div class="star star-2">✦</div>
+        <div class="star star-3">✦</div>
+        <div class="star star-4">✦</div>
+        <div class="star star-5">✦</div>
+        <div class="heart heart-1">💕</div>
+        <div class="heart heart-2">💕</div>
+        <div class="heart heart-3">💕</div>
+        <div class="particle particle-1"></div>
+        <div class="particle particle-2"></div>
+        <div class="particle particle-3"></div>
+        <div class="particle particle-4"></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MAIN APP CONTAINER — EQUAL 50/50 SPLIT                       -->
+    <!-- ============================================================ -->
+    <div class="app-container">
+
+        <!-- ========================================================== -->
+        <!-- LEFT COLUMN: CHAT INTERFACE                                 -->
+        <!-- ========================================================== -->
+        <section class="chat-panel glass-card" aria-label="Chat Interface">
+
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-content">
+                    <div class="header-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="header-text">
+                        <h1>Rule Based Chatbot</h1>
+                        <span class="subtitle">Your cute &amp; friendly assistant</span>
+                    </div>
+                </div>
+                <div class="header-badges">
+                    <span class="badge rule-badge">Rule Based</span>
+                    <span class="badge online-badge">
+                        <span class="status-dot"></span> Online
+                    </span>
+                </div>
+                <button class="icon-btn" id="clear-chat" title="Clear chat" aria-label="Clear chat">
+                    <i class="fas fa-rotate-right"></i>
+                </button>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-wrapper">
+                <div class="chat-scroll" id="chat-box">
+                    <!-- Messages injected by JavaScript -->
+                </div>
+                <div class="typing-indicator" id="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <footer class="chat-footer">
+                <div class="input-wrapper">
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                        aria-label="Type your message"
+                    />
+                    <button id="send-btn" aria-label="Send message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p class="footer-note">Press <kbd>Enter</kbd> to send</p>
+                <p class="footer-powered">Powered by Flask</p>
+            </footer>
+
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- RIGHT COLUMN: ASSISTANT CARD                                -->
+        <!-- ========================================================== -->
+        <aside class="info-panel" aria-label="Assistant Information">
+
+            <div class="info-card glass-card">
+
+                <!-- Big Doll inside a glowing ring -->
+                <div class="bubble-wrapper">
+                    <div class="glow-ring"></div>
+                    <img
+                        src="{{ url_for('static', filename='images/bot.png') }}"
+                        alt="AI Assistant"
+                        class="bot-image floating-assistant"
+                    />
+                </div>
+
+                <h2 class="greeting-title">Hello pretty people ! </h2>
+                <p class="greeting-subtitle">I'm here to help you! </p>
+
+                <div class="divider"></div>
+
+                
+
+                <p class="info-description">
+                    I can answer your questions, provide information, and assist with simple tasks. 
+                </p>
+
+                <div class="info-footer">
+                    <span class="pulse-dot"></span>
+                    <span>Powered by Flask</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
